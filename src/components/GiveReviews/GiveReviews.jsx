@@ -71,6 +71,7 @@ const GiveReviews = ({ doctorId }) => {
           <select
             value={rating}
             onChange={(e) => setRating(parseInt(e.target.value))}
+            disabled={submitted}
           >
             <option value={5}>⭐⭐⭐⭐⭐ - Excellent</option>
             <option value={4}>⭐⭐⭐⭐ - Very Good</option>
@@ -88,6 +89,7 @@ const GiveReviews = ({ doctorId }) => {
             placeholder="Share your experience with this doctor..."
             rows={4}
             required
+            disabled={submitted}
           />
         </div>
 
@@ -96,7 +98,7 @@ const GiveReviews = ({ doctorId }) => {
           className="btn btn-primary"
           disabled={submitted}
         >
-          {submitted ? 'Submitted' : 'Submit Review'}
+          {submitted ? 'Review Submitted' : 'Submit Review'}
         </button>
       </form>
     </div>

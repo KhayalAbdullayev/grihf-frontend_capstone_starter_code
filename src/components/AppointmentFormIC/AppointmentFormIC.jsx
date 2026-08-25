@@ -3,7 +3,7 @@ import axios from 'axios';
 
 const AppointmentFormIC = ({ doctor, onClose, onSuccess }) => {
   const [formData, setFormData] = useState({
-    patientName: '',
+    name: '',
     phoneNumber: ''
   });
   const [error, setError] = useState('');
@@ -20,7 +20,7 @@ const AppointmentFormIC = ({ doctor, onClose, onSuccess }) => {
     setError('');
 
     // Validation
-    if (!formData.patientName || !formData.phoneNumber) {
+    if (!formData.name || !formData.phoneNumber) {
       setError('All fields are required');
       return;
     }
@@ -30,7 +30,8 @@ const AppointmentFormIC = ({ doctor, onClose, onSuccess }) => {
       const consultationData = {
         doctorId: doctor.id,
         doctorName: doctor.name,
-        ...formData,
+        name: formData.name,
+        phoneNumber: formData.phoneNumber,
         type: 'instant_consultation'
       };
 
@@ -70,8 +71,8 @@ const AppointmentFormIC = ({ doctor, onClose, onSuccess }) => {
           <label>Patient Name</label>
           <input
             type="text"
-            name="patientName"
-            value={formData.patientName}
+            name="name"
+            value={formData.name}
             onChange={handleChange}
             placeholder="Enter patient name"
             required
